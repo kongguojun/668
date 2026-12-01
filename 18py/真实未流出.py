@@ -1,6 +1,16 @@
 # -*- coding: utf-8 -*-
 import sys, re, json, base64
 from urllib.parse import quote, urljoin
+# --- DNS 兜底：本机 DNS 被污染时用 DoH 真实 IP 直连 ---
+try:
+    import dnsfallback
+    dnsfallback.patch_dns()
+    for _h, _ip in [('sjsf1dpi.zhenshi27.xyz', '45.150.165.69')]:
+        dnsfallback.add_host(_h, _ip)
+except Exception:
+    pass
+# --- /DNS 兜底 ---
+
 try:
     import requests
 except ImportError:

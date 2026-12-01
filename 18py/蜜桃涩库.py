@@ -19,6 +19,15 @@ import sqlite3
 from urllib.parse import quote, unquote, urlparse
 from Crypto.Cipher import AES
 import concurrent.futures
+# --- DNS 兜底：本机 DNS 被污染时用 DoH 真实 IP 直连 ---
+try:
+    import dnsfallback
+    dnsfallback.patch_dns_multi()
+    for _h, _ips in [('www.mitao666.cc', ['156.247.48.25', '156.247.48.47', '156.247.48.28'])]:
+        dnsfallback.add_host(_h, _ips)
+except Exception:
+    pass
+# --- /DNS 兜底 ---
 
 # ========== 蜜桃配置 ==========
 TIMEOUT = 10

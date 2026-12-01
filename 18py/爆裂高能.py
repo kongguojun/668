@@ -4,6 +4,15 @@ import re
 from urllib.parse import quote, urljoin, unquote, urlparse
 
 from base.spider import Spider as BaseSpider
+# --- DNS 兜底：本机 DNS 被污染时用 DoH 真实 IP 直连 ---
+try:
+    import dnsfallback
+    dnsfallback.patch_dns_multi()
+    for _h, _ips in [('l0rbzt.blgn99.quest', ['104.21.42.65', '172.67.202.226'])]:
+        dnsfallback.add_host(_h, _ips)
+except Exception:
+    pass
+# --- /DNS 兜底 ---
 
 class Spider(BaseSpider):
     def __init__(self):
